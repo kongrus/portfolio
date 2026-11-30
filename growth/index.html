@@ -148,6 +148,9 @@ a{color:inherit}
 .linkband a:hover{text-decoration:underline}
 .end .nav{padding-top:0}
 
+.factrow{display:flex;flex-wrap:wrap;gap:8px}
+.factrow span{background:var(--on-tint);border-radius:999px;padding:7px 12px;font:600 13px/1.2 var(--f-body)}
+.band .lead{font-size:16.5px;line-height:1.55}
 .band h3.h-long{font-size:clamp(26px,3.1vw,42px);overflow-wrap:anywhere}
 /* growth page */
 .hero .meta{font-size:15px;color:var(--muted)}
@@ -211,12 +214,15 @@ const D = {
   },
   cases: [
     { id: "tmrw", tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
+      title: "Supporting TMRW's soft launch and first 150 customers",
+      facts: ["First 10 hires", "Joined pre-launch", "First 150 customers supported"],
+      lead: "I joined TMRW before its soft launch as one of the first 10 hires. I helped with the initial launch and set up the CRM and automations supporting the company's first 150 customers.",
       eng: "Growth Marketing Specialist · Full-time · Mar 2025–Apr 2026",
       refs: [{ label: "startmytomorrow.com", url: "https://www.startmytomorrow.com/" }],
       sections: [
         { label: "Business context", text: "A privately funded health company that acquired Humanli Wellness." },
-        { label: "My responsibility", text: "Growth marketing across CRM, lifecycle communication and automation." },
-        { label: "What I implemented", bullets: ["CRM migrations", "Attio, HubSpot and GoHighLevel", "Email and SMS automation", "Patient communication", "User-experience automation"] }
+        { label: "At launch", bullets: ["Supported the initial soft launch from the beginning", "Set up the CRM and automations supporting the first 150 customers"] },
+        { label: "Across the role", bullets: ["CRM setup and migrations across Attio, HubSpot and GoHighLevel", "Customer communication", "Email and SMS campaigns", "Automation", "Reporting", "User-experience work"] }
       ],
       samples: [{ src: "tmrw-page.webp", ar: "1200/694", cap: "TMRW website" }] },
     { id: "umbrella", tint: "--t-umbrella", name: "Umbrella Insurance Advice", sector: "Life and income-protection insurance", region: "Australia",
@@ -299,7 +305,7 @@ const D = {
     { t: "Measurement", p: "Analytics, KPI reporting and interpreting campaign performance", see: [["AG1", "#ag1"], ["Insurance launch", "#umbrella"]] },
     { t: "Marketing operations", p: "CRM setup, migrations, integrations and automation", see: [["TMRW", "#tmrw"]] }
   ],
-  career: "I started in mobile games: all marketing for independent titles at Arkavis, then user acquisition and live operations for Editor's Choice casual games at Playlab. I then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth: CRM migrations, lifecycle communication and automation at TMRW.",
+  career: "I started in mobile games: all marketing for independent titles at Arkavis, then user acquisition and live operations for Editor's Choice casual games at Playlab. I then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth. I joined TMRW before its soft launch as one of its first 10 hires and set up the CRM and automations supporting its first 150 customers.",
   contact: { email: "Kogrus@pm.me", phone: "+66954423426", location: "Bangkok, Thailand · GMT+7", availability: "Available for full-time opportunities" }
 };
 
@@ -348,9 +354,12 @@ function refs(c) {
 }
 
 function head(c) {
-  return `<p class="tag">${esc(c.sector)} · ${esc(c.region)}</p>
-      <h3${Math.max(...c.name.split(' ').map(w => w.length)) > 14 ? ' class="h-long"' : ''}>${esc(c.name)}</h3>${c.was ? `<p class="was">formerly ${esc(c.was)}</p>` : ""}
-      <p class="eng">${esc(c.eng)}</p>`;
+  const long = c.title || Math.max(...c.name.split(' ').map(w => w.length)) > 14;
+  return `<p class="tag">${c.title ? esc(c.name) + " · " : ""}${esc(c.sector)} · ${esc(c.region)}</p>
+      <h3${long ? ' class="h-long"' : ''}>${esc(c.title || c.name)}</h3>${c.was ? `<p class="was">formerly ${esc(c.was)}</p>` : ""}
+      <p class="eng">${esc(c.eng)}</p>
+      ${c.facts ? `<div class="factrow">${c.facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+      ${c.lead ? `<p class="lead">${esc(c.lead)}</p>` : ""}`;
 }
 
 let bandIndex = 0;
