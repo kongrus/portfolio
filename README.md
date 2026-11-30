@@ -1,3 +1,8 @@
 # Portfolio
 
-Static portfolio site (single `index.html` plus `media/`), hosted on GitHub Pages.
+Static portfolio site hosted on GitHub Pages.
+
+- `/` chooser page
+- `/ecommerce/` e-commerce portfolio
+- `/leadgen/` lead generation portfolio
+- `media/` assets shared by both
