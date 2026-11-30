@@ -1,0 +1,354 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Konstantin Grusnewitsch Portfolio, E-commerce</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Work-first portfolio: big hero numbers, a bento of capabilities,
+   then one full-width tinted band per client with its creative shown large. */
+:root{
+  --bg:#FFFFFF; --ink:#121212; --muted:#555A57; --chip:#F1F1EE; --line:rgba(18,18,18,.14);
+  --on-tint:rgba(255,255,255,.72); --link:#121212;
+  --t-ag1:#E2EEDB; --t-pillar:#FFF1B8; --t-skip:#E6F6BF; --t-umbrella:#DDE7F6; --t-tmrw:#F4E6D8; --t-yfom:#E8E3F4; --t-crypto:#DAEFEC; --t-more:#EEEEEC;
+  --shade:rgba(10,12,14,.86);
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#101110; --ink:#F1F1EE; --muted:#A9ADA9; --chip:#1E201E; --line:rgba(241,241,238,.16);
+  --on-tint:rgba(0,0,0,.28); --link:#F1F1EE;
+  --t-ag1:#18251A; --t-pillar:#2A2512; --t-skip:#1E2812; --t-umbrella:#141E2C; --t-tmrw:#2A2018; --t-yfom:#1F1B2B; --t-crypto:#12262A; --t-more:#1C1D1C;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#101110; --ink:#F1F1EE; --muted:#A9ADA9; --chip:#1E201E; --line:rgba(241,241,238,.16);
+  --on-tint:rgba(0,0,0,.28); --link:#F1F1EE;
+  --t-ag1:#18251A; --t-pillar:#2A2512; --t-skip:#1E2812; --t-umbrella:#141E2C; --t-tmrw:#2A2018; --t-yfom:#1F1B2B; --t-crypto:#12262A; --t-more:#1C1D1C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.todo{display:inline-block;border:1px dashed currentColor;border-radius:4px;padding:1px 6px;opacity:.7;font-size:.92em}
+
+/* hero */
+.hero{padding-block:64px 44px;display:grid;gap:28px}
+.hero h1{font:800 clamp(52px,9.5vw,128px)/.9 var(--f-display);letter-spacing:-.035em}
+.hero .role{font:500 clamp(19px,2.2vw,25px)/1.35 var(--f-display);max-width:40ch}
+.hero .intro{font-size:17px;line-height:1.6;max-width:62ch;color:var(--muted)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px}
+.hero .facts span{background:var(--chip);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.big{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:22px}
+.big b{display:block;font:700 clamp(32px,4.6vw,58px)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.35}
+
+/* what I own: bento */
+.own{padding-block:24px 64px;display:grid;gap:20px}
+.kicker{font:600 12.5px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--tint);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:210px;min-width:0;position:relative;overflow:hidden}
+.tile.lg{grid-column:span 2}
+.tile .glyph{width:38px;height:38px;border-radius:12px;background:var(--on-tint);display:grid;place-items:center;margin-bottom:auto}
+.tile .glyph svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font:700 clamp(21px,2vw,26px)/1.05 var(--f-display);letter-spacing:-.02em;margin-top:18px}
+.tile.lg h3{font-size:clamp(28px,3vw,40px)}
+.tile p{font-size:14.5px;line-height:1.45;max-width:36ch}
+.tile .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tile .chips span{background:var(--on-tint);border-radius:999px;padding:5px 10px;font:500 12.5px/1.2 var(--f-body)}
+
+/* group headers */
+.divider{padding-block:40px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.divider h2{font:800 clamp(36px,5.6vw,74px)/.95 var(--f-display);letter-spacing:-.03em}
+.divider p{color:var(--muted);font-size:15px}
+
+/* client bands */
+.band{background:var(--tint)}
+.band .in{padding-block:52px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.band.flip .txt{order:2}
+.band .txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.band .tag{font:600 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.band h3{font:800 clamp(34px,4.3vw,56px)/.95 var(--f-display);letter-spacing:-.03em}
+.band .was{font-size:14px;color:var(--muted);margin-top:-8px}
+.band .eng{font:600 13.5px/1.35 var(--f-body);margin-top:-6px}
+.band .sites{display:flex;flex-wrap:wrap;gap:8px}
+.band .sites a,.band .sites .todo{font:600 13.5px/1 var(--f-body)}
+.band .sites a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--on-tint);padding:9px 13px;border-radius:999px;color:var(--link)}
+.band .sites a:hover{text-decoration:underline}
+.band .sites .todo{padding:8px 12px;border-radius:999px}
+.band .ctx{font-size:16px;line-height:1.55}
+.band .kpis{display:grid;gap:14px}
+.band .kpi b{display:block;font:700 clamp(25px,2.8vw,35px)/1.05 var(--f-display);letter-spacing:-.02em}
+.band .kpi span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35}
+.band ul{display:grid;gap:6px;font-size:14.5px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.band li{padding-left:16px;position:relative}
+.band li::before{content:"+";position:absolute;left:0;font-weight:600}
+
+/* samples */
+.gal{columns:2 220px;column-gap:14px}
+.gal.one{columns:1}
+.gal figure{break-inside:avoid;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}
+.gal .media{aspect-ratio:var(--ar);width:100%;overflow:hidden;border-radius:8px;background:rgba(127,127,127,.14)}
+.gal .media img,.gal .media video{width:100%;height:100%;object-fit:cover}
+.gal button.zoom{all:unset;cursor:zoom-in;display:block}
+.gal button.zoom:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+.gal figcaption{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.lb{position:fixed;inset:0;z-index:50;background:var(--shade);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:82vh;max-width:min(1100px,100%);width:auto;height:auto;object-fit:contain}
+.lb p{color:#F1F1EE;font:400 14px/1.4 var(--f-body);text-align:center;max-width:60ch}
+.lb button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:#F1F1EE;color:#121212;border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--f-body);cursor:pointer}
+
+/* closing */
+.end{padding-block:72px 88px;display:grid;gap:20px}
+.end h2{font:800 clamp(40px,6.4vw,84px)/.95 var(--f-display);letter-spacing:-.03em}
+.end p{font-size:17px;color:var(--muted);max-width:56ch;line-height:1.5}
+.end .row{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:16px}
+
+@media (max-width:980px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.lg{grid-column:span 2}
+}
+@media (max-width:860px){
+  .big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band .in{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:38px}
+  .band.flip .txt{order:0}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .tile.lg{grid-column:auto}
+  .tile{min-height:0}
+  .tile .glyph{margin-bottom:0}
+}
+</style>
+
+<div id="app"></div>
+
+<script>
+// ===== Content: edit numbers, copy and links here =====
+const D = {
+  name: "Konstantin Grusnewitsch",
+  role: "Performance marketer for e-commerce, paid social and lead generation",
+  intro: "I've run paid acquisition for 13 years, from mobile apps to scaling AG1 from $10k to $1M a month in ad spend. In e-commerce I've scaled supplement and sports-nutrition brands across Meta, Search and Amazon at 3x+ ROAS and launched them into new markets. I write the ads, test the landing pages and offers, then scale what works. I also run lead generation for finance, insurance, legal and health brands.",
+  facts: ["Remote, GMT+7", "English, German, Russian", "Australia, United States, Europe"],
+  stats: [
+    ["13", "years in paid advertising"],
+    ["$25M+", "ad spend managed"],
+    ["$70M+", "revenue generated"],
+    ["100+", "ad accounts managed"],
+    ["100k+", "leads generated"]
+  ],
+  // What I own: short title, one line, a few specifics
+  own: [
+    { t: "Paid media", p: "Strategy, buying and scaling across every major ad platform.", chips: ["Meta", "YouTube", "Google Search", "TikTok", "Amazon"], tint: "--t-umbrella", icon: "chart", lg: true },
+    { t: "Creative and copy", p: "Hooks, scripts and ads, written and made in-house.", chips: ["Copy in EN + DE", "Video scripts", "Statics", "Editing"], tint: "--t-pillar", icon: "pen", lg: true },
+    { t: "Funnels and CRO", p: "Every step from click to booked call, tested.", chips: ["Landing pages", "A/B tests", "Heatmaps"], tint: "--t-skip", icon: "funnel" },
+    { t: "CRM and automation", p: "Lead routing and follow-up that runs on its own.", chips: ["GoHighLevel", "HubSpot"], tint: "--t-yfom", icon: "flow" },
+    { t: "Regulated offers", p: "Compliant copy that still converts.", chips: ["Home loans", "Insurance", "Legal", "Health"], tint: "--t-tmrw", icon: "shield" },
+    { t: "Market launches", p: "Taking campaigns into new countries from zero.", chips: ["AU", "US", "EU", "Asia"], tint: "--t-crypto", icon: "globe" },
+    { t: "Tracking and analytics", p: "Clean conversion data, so budget goes to what actually converts.", chips: ["GA4", "Google Tag Manager", "Meta Conversions API"], tint: "--t-more", icon: "pulse", lg: true },
+    { t: "SEO and AI search", p: "Info pages that rank and get cited in AI answers.", chips: ["Google", "AI SEO"], tint: "--t-ag1", icon: "search", lg: true }
+  ],
+  groups: [
+    { title: "E-commerce", note: "Supplements and sports nutrition", clients: [
+      { id: "ag1", eng: "Full-time employee, User Acquisition Manager", tint: "--t-ag1", name: "AG1", was: "formerly Athletic Greens", sector: "Supplement subscription", region: "Global", years: "2017 to 2021",
+        links: [{ label: "drinkag1.com", url: "https://drinkag1.com/" }],
+        ctx: "Daily greens supplement, then called Athletic Greens. I ran paid acquisition through its growth years.",
+        kpis: [["$10k → $1M", "monthly ad spend in 3 years"], ["~$300k", "average monthly spend"], ["3.5x", "ROAS at that average"]],
+        bullets: ["Managed all paid channels: Search, Meta and Amazon Shopping", "Wrote ad copy and directed creative with in-house designers and editors", "A/B testing and conversion optimisation of offer landing pages"],
+        samples: [
+          { src: "ag1-ad1.webp", ar: "243/401", cap: "Meta video ad: 75 ingredients" },
+          { src: "ag1-ad2.webp", ar: "242/401", cap: "Meta video ad: the all-in-one daily drink" },
+          { src: "ag1-ad3.webp", ar: "243/401", cap: "Meta video ad: better energy" },
+          { src: "ag1-ad4.webp", ar: "246/401", cap: "Meta video ad: mental clarity and gut health" },
+          { src: "ag1-ad5.webp", ar: "244/401", cap: "Meta video ad: ingredient story" },
+          { src: "ag1-ad6.webp", ar: "247/401", cap: "Meta video ad: immunity support" },
+          { src: "ag1-page.webp", ar: "1200/733", cap: "The AG1 brand today" }
+        ] },
+      { id: "pillar", eng: "Full-time contractor", tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe", years: "2023 to 2024",
+        links: [{ label: "pillarperformance.com", url: "https://pillarperformance.com/" }],
+        ctx: "Australian sports-nutrition brand for endurance athletes, expanding into Europe.",
+        kpis: [["5x", "Meta scale at 3x ROAS in 5 months"], ["$100k+", "Black Friday spend at 3x+ ROAS, the brand's biggest month at the time"], ["$0 → $10k+", "monthly spend in German-speaking Europe in 3 months"]],
+        bullets: ["Managed Meta campaigns across Europe and Australia", "Wrote ad copy in English and German", "Launched the German-speaking market"],
+        samples: [
+          { src: "pillar-ad1.webp", ar: "9/16", cap: "Static ad: recovery benefit" },
+          { src: "pillar-ad2.webp", ar: "1/1", cap: "Static ad: immunity product" },
+          { src: "pillar-ad3.webp", ar: "1/1", cap: "Black Friday offer" },
+          { src: "pillar-page.webp", ar: "1200/748", cap: "Product page" }
+        ] }
+    ]},
+    { title: "Lead generation", note: "Finance, insurance, legal and health", clients: [
+      { id: "skip", eng: "Freelance", tint: "--t-skip", name: "Skip Loans", was: "formerly Sucasa", sector: "Home loans", region: "Australia", years: "2022 to 2023",
+        links: [{ label: "skiploans.com.au", url: "https://skiploans.com.au/" }],
+        ctx: "Home-loan startup for high earners with small deposits. I ran acquisition from the first dollar of spend.",
+        kpis: [["$0 → $100k+", "AUD monthly ad spend in 6 months"], ["Meta + Google Search", "both launched and scaled"]],
+        bullets: ["A/B tested landing pages and creative, static and video", "Wrote and ideated ad copy in a heavily regulated industry", "Analytics, heatmapping and conversion optimisation"],
+        samples: [
+          { src: "skip-ad1.webp", ar: "4/5", cap: "Static ad: deposit hook" },
+          { src: "skip-ad2.webp", ar: "1/1", cap: "Static ad: renting vs owning" },
+          { src: "skip-page.webp", ar: "1200/785", cap: "Website" }
+        ] },
+      { id: "yfom", eng: "Freelance", tint: "--t-yfom", name: "YourFirmOurMarketing", sector: "Personal-injury law", region: "United States", years: "2021 to 2022",
+        links: [{ label: "yourfirmourmarketing.com", url: "https://yourfirmourmarketing.com/" }],
+        ctx: "US agency running YouTube lead generation for personal-injury law firms.",
+        kpis: [["50+", "law firm accounts managed at once"], ["$100k+", "USD monthly YouTube spend"], ["6k", "leads generated in the US"]],
+        bullets: ["Set up, optimised and managed GoHighLevel landing pages and automations for 50+ clients", "Wrote ad copy and YouTube video ad scripts"],
+        samples: [
+          { type: "video", src: "pi-youtube.mp4", poster: "pi-youtube-poster.jpg", ar: "16/9", cap: "YouTube ad for personal-injury firms" }
+        ] },
+      { id: "tmrw", eng: "Contractor", tint: "--t-tmrw", name: "TMRW", was: "formerly Humanli Wellness", sector: "Health coaching", region: "Australia", years: "3 years",
+        links: [{ label: "startmytomorrow.com", url: "https://www.startmytomorrow.com/" }],
+        ctx: "Health coaching business that grew from one practitioner to $50k+ MRR and was acquired by TMRW, a privately funded health company.",
+        kpis: [["30k+", "newsletter and Facebook group leads"], ["< $4", "average cost per lead"], ["$50k+ MRR", "then acquired by privately funded TMRW"]],
+        bullets: ["Set up and optimised GoHighLevel funnels, offers and automations", "Managed campaigns on YouTube, Meta and TikTok in the Australian market"],
+        samples: [
+          { src: "tmrw-page.webp", ar: "1200/694", cap: "TMRW website" },
+          { type: "video", src: "humanli-ad.mp4", poster: "humanli-ad-poster.jpg", ar: "9/16", cap: "Vertical social ad" },
+          { type: "video", src: "humanli-leadgen.mp4", poster: "humanli-leadgen-poster.jpg", ar: "16/9", cap: "Lead-gen video ad" },
+          { type: "video", src: "humanli-vsl.mp4", poster: "humanli-vsl-poster.jpg", ar: "16/9", cap: "VSL (video sales letter)" }
+        ] },
+      { id: "umbrella", eng: "Contractor", tint: "--t-umbrella", name: "Umbrella Insurance Advice", sector: "Life and income-protection insurance", region: "Australia",
+        links: [{ label: "umbrellainsuranceadvice.com", url: "https://umbrellainsuranceadvice.com/" }],
+        ctx: "Insurance advice firm I helped launch from zero: ads, funnel, website and search.",
+        kpis: [["$0 → $100k", "monthly revenue in 7 months"], ["3.2k+", "leads in the first year"], ["1.5k", "booked appointments, about 47% of leads"]],
+        bullets: ["Full-funnel management: conversion rate optimisation and A/B testing", "Copywriting for landing pages, website and ads", "SEO and AI search optimisation for informational insurance pages"],
+        samples: [
+          { src: "umbrella-ad1.webp", ar: "1/1", cap: "Static ad: busy dads" },
+          { src: "umbrella-ad2.webp", ar: "379/667", cap: "UGC-style ad: paid through super" },
+          { src: "umbrella-ad3.webp", ar: "556/954", cap: "Static ad: income protection" },
+          { src: "umbrella-page.webp", ar: "1200/787", cap: "Website" }
+        ] },
+      { id: "crypto", eng: "Contractor", tint: "--t-crypto", name: "Crypto Research Australia", sector: "Crypto research and consulting", region: "Australia",
+        links: [{ label: "cryptoresearch.com.au", url: "https://www.cryptoresearch.com.au/" }, { label: "Landing page", url: "https://www.cryptoresearch.com.au/bhs" }],
+        ctx: "Independent crypto research firm. Meta ads drive sign-ups for a free 15-minute positioning plan, with HubSpot handling the follow-up.",
+        kpis: [["~$50k", "monthly Meta lead spend"], ["$130 AUD", "cost per lead"], ["Full funnel", "ads, landing page and CRM"]],
+        bullets: ["CRM management and automations in HubSpot", "Conversion rate optimisation of the landing page", "Copywriting for ads, video scripts and landing pages", "Created and edited static and video ad creative"],
+        samples: [
+          { src: "cra-ad1.webp", ar: "1/1", cap: "Static ad: free positioning plan" },
+          { src: "cra-ad2.webp", ar: "1/1", cap: "Static ad: hold, cut, avoid" },
+          { src: "cra-page.webp", ar: "1200/1004", cap: "Landing page with quiz" }
+        ] },
+      { id: "more", eng: "Freelance", tint: "--t-more", name: "Credit Stream and Fox & Co Finance", sector: "Mortgage broking", region: "Australia",
+        links: [{ label: "creditstream.com.au", url: "https://creditstream.com.au/" }, { label: "foxcofinance.au", url: "https://www.foxcofinance.au/" }],
+        ctx: "Full-funnel marketing for several mortgage brokers in Australia, including home-loan and refinance offers for nurses and first-home buyers.",
+        kpis: [["$25 AUD", "cost per lead"], ["$50 AUD", "cost per booked appointment"]],
+        bullets: ["Set up GoHighLevel funnels and automations", "Built and optimised landing pages", "Scripted video ads and wrote ad copy"],
+        samples: [
+          { src: "cs-ad1.webp", ar: "1/1", cap: "Credit Stream: plain-text ad" },
+          { src: "cs-ad2.webp", ar: "4/5", cap: "Credit Stream: savings hook" },
+          { src: "cs-ad3.webp", ar: "9/16", cap: "Credit Stream: refinance ad" },
+          { type: "video", src: "creditstream-nurse.mp4", poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Credit Stream: nurse offer video" },
+          { src: "cs-page.webp", ar: "1200/694", cap: "Credit Stream: nurse landing page" },
+          { src: "foxco-ad1.webp", ar: "1/1", cap: "First-home buyer ad" },
+          { type: "video", src: "foxco-ad.mp4", poster: "foxco-ad-poster.jpg", ar: "1/1", cap: "Fox & Co Finance: ad read" }
+        ] }
+    ]}
+  ],
+  contact: { email: "Kogrus@pm.me", phone: "+66954423426" }
+};
+
+// ===== Rendering =====
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICONS = {
+  chart: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/>',
+  pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  funnel: '<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+  flow: '<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6l7.6 4.4M8.2 17.4l7.6-4.4"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  pulse: '<path d="M3 12h4l3-7 4 14 3-7h4"/>'
+};
+
+function sample(s) {
+  const st = `--ar:${s.ar}`;
+  if (s.type === "video") {
+    return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="media/${s.poster}"><source src="media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
+  }
+  return `<figure style="${st}"><button class="zoom" type="button" data-full="media/${s.src}" data-cap="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><div class="media"><img src="media/${s.src}" alt="${esc(s.cap)}" loading="lazy"></div></button><figcaption>${esc(s.cap)}</figcaption></figure>`;
+}
+
+function sites(c) {
+  const items = c.links.length ? c.links : [{ label: "Website" }];
+  return `<div class="sites">${items.map(l => l.url
+    ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
+    : `<span class="todo">${esc(l.label)}: add link</span>`).join("")}</div>`;
+}
+
+let bandIndex = 0;
+function band(c) {
+  const flip = bandIndex++ % 2 === 1 ? " flip" : "";
+  return `
+  <section class="band${flip}" id="${c.id}" style="--tint:var(${c.tint})"><div class="in wrap">
+    <div class="txt">
+      <p class="tag">${esc(c.sector)} · ${esc(c.region)}</p>
+      <h3>${esc(c.name)}</h3>${c.was ? `<p class="was">${esc(c.was)}</p>` : ""}
+      ${c.eng || c.years ? `<p class="eng">${esc([c.eng, c.years].filter(Boolean).join(" · "))}</p>` : ""}
+      ${sites(c)}
+      <p class="ctx">${esc(c.ctx)}</p>
+      ${c.kpis.length ? `<div class="kpis">${c.kpis.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>` : ""}
+      ${c.bullets.length ? `<ul>${c.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="gal${c.samples.length === 1 ? " one" : ""}">${c.samples.map(sample).join("")}</div>
+  </div></section>`;
+}
+
+function contactItems() {
+  const c = D.contact;
+  return [
+    ["Email", `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
+    ["Telephone", `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`],
+    ["Location", "Remote, currently based in Thailand, GMT+7"]
+  ];
+}
+
+document.getElementById("app").innerHTML = `
+  <div class="wrap"><header class="hero in">
+    <h1>${esc(D.name)}</h1>
+    <p class="role">${esc(D.role)}</p>
+    <p class="intro">${esc(D.intro)}</p>
+    <div class="big">${D.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
+  </header></div>
+
+  <div class="wrap"><section class="own in">
+    <h2 class="kicker">What I own</h2>
+    <div class="bento">${D.own.map(o => `
+      <article class="tile${o.lg ? " lg" : ""}" style="--tint:var(${o.tint})">
+        <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[o.icon]}</svg></span>
+        <h3>${esc(o.t)}</h3>
+        <p>${esc(o.p)}</p>
+        <div class="chips">${o.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>
+      </article>`).join("")}
+    </div>
+  </section></div>
+
+  ${D.groups.map(g => `<div class="wrap"><div class="divider in"><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p></div></div>${g.clients.map(band).join("")}`).join("")}
+
+  <div class="wrap"><section class="end in">
+    <h2>Let's talk.</h2>
+    <p>Open to roles and projects in paid media, lead generation and growth.</p>
+    <div class="row">${contactItems().map(f => `<span>${esc(f[0])}: ${f[1]}</span>`).join("")}</div>
+  </section></div>`;
+
+document.getElementById("app").addEventListener("click", e => {
+  const z = e.target.closest("button.zoom");
+  if (!z) return;
+  const lb = document.createElement("div");
+  lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+  lb.innerHTML = `<button type="button">Close</button><img src="${z.dataset.full}" alt="${z.dataset.cap}"><p>${z.dataset.cap}</p>`;
+  const close = () => { lb.remove(); document.removeEventListener("keydown", onKey); z.focus(); };
+  const onKey = ev => { if (ev.key === "Escape") close(); };
+  lb.addEventListener("click", ev => { if (ev.target === lb || ev.target.tagName === "BUTTON") close(); });
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(lb);
+  lb.querySelector("button").focus();
+});
+</script>
+
+</body></html>
