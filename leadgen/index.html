@@ -195,7 +195,7 @@ const D = {
   nav: {
     ecommerce: { label: "Ecommerce", url: "../ecommerce/" },
     growth:    { label: "Growth Marketing", url: "../growth/" },
-    cv:        { label: "Download CV", url: "" },               // add link to the lead-generation CV
+    cv:        { label: "Download CV", url: "../cv/Konstantin-Grusnewitsch-CV-LeadGen.pdf" },
     linkedin:  { label: "LinkedIn", url: "https://www.linkedin.com/in/kostya-s/" }
   },
   own: [
@@ -324,7 +324,7 @@ function sample(s) {
 
 function link(l) {
   return l.url
-    ? `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
+    ? `<a href="${esc(l.url)}"${/^https?:|\.pdf$/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
     : `<span class="todo">${esc(l.label)}: add link</span>`;
 }
 

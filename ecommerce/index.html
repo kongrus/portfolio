@@ -165,7 +165,7 @@ const D = {
     ["5x", "Pillar Meta spend growth in 5 months at 3x+ ROAS"]
   ],
   nav: {
-    cv:       { label: "Download CV", url: "" },                 // add link to the general ecommerce CV
+    cv:       { label: "Download CV", url: "../cv/Konstantin-Grusnewitsch-CV-Ecommerce.pdf" },
     linkedin: { label: "LinkedIn",    url: "https://www.linkedin.com/in/kostya-s/" },
     leadgen:  { label: "Lead Generation", url: "../leadgen/" },
     growth:   { label: "Growth Marketing", url: "../growth/" }
@@ -236,7 +236,7 @@ function sample(s) {
 
 function link(l, cls) {
   return l.url
-    ? `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
+    ? `<a href="${esc(l.url)}"${/^https?:|\.pdf$/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
     : `<span class="todo">${esc(l.label)}: add link</span>`;
 }
 

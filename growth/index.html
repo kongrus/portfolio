@@ -209,7 +209,7 @@ const D = {
   role: "Growth marketing across acquisition, conversion and lifecycle",
   intro: "I have 13+ years in marketing, and I work hands-on: running paid acquisition, testing offers, funnels and creative, and building the CRM and automation that follow up with customers. The case studies below show how those pieces connect.",
   links: {
-    cv:       { label: "Growth CV", url: "" },                   // add link to the general growth CV
+    cv:       { label: "Growth CV", url: "../cv/Konstantin-Grusnewitsch-CV-Growth.pdf" },
     linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/kostya-s/" }
   },
   cases: [
@@ -332,7 +332,7 @@ function sample(s) {
 
 function link(l) {
   return l.url
-    ? `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
+    ? `<a href="${esc(l.url)}"${/^https?:|\.pdf$/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
     : `<span class="todo">${esc(l.label)}: add link</span>`;
 }
 
