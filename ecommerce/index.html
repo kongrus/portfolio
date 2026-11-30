@@ -147,11 +147,31 @@ a{color:inherit}
 .linkband a{font:600 14px/1 var(--f-body);text-decoration:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px}
 .linkband a:hover{text-decoration:underline}
 .end .nav{padding-top:0}
+
+/* PDF version */
+.vid{display:block;position:relative;text-decoration:none}
+.vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.gal figcaption a{color:var(--ink);font-weight:600}
+.drivelinks{display:flex;flex-wrap:wrap;gap:8px}
+.drivelinks a{font:600 13.5px/1 var(--f-body);text-decoration:none;background:var(--on-tint);padding:9px 13px;border-radius:999px;color:var(--ink)}
+.drivebox{padding-block:8px 40px;display:grid;gap:12px}
+.drivebox .drivelinks a{background:var(--chip)}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .band,.card,.tile,.linkband,.cap .row,figure,.sec{break-inside:avoid}
+}
 </style>
 
 <div id="app"></div>
 
 <script>
+// ===== Google Drive examples (used in the PDF version, where videos cannot play) =====
+const PDF = /[?&]pdf(=|&|$)/.test(location.search);
+const gf = id => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
+const gd = id => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
+const DRIVE_ALL = gd("1OcoQXyk-G7eioGQdUnrD4IqQLRHlZvoj");
+const DRIVE_ECOM = gd("17_BQvu84fR6vPhcBnL_7zYGEq1uqi1RN");
+const DRIVE_LEAD = gd("1z1ID9VRRx1gHoo1ZvVhc-j-ti28y7OlZ");
 // ===== Content: edit numbers, copy and links here =====
 // Links with an empty url render as a dashed "add link" placeholder until you fill them in.
 const D = {
@@ -194,7 +214,7 @@ const D = {
         { src: "ag1-ad4.webp", ar: "246/401", cap: "Video ad still: mental clarity and gut health" },
         { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
       ] },
-    { id: "pillar", tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe",
+    { id: "pillar", drive: [["Pillar: Black Friday animation", gf("1sYyc_MjW7j2BmlqSviF1fKN7HhnIQx9t")], ["Pillar: Black Friday animation 2", gf("1ALAUBCrBsVGnAiQMlVw1_oEm-fmYwdoU")]], tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe",
       eng: "Performance Marketing Lead · Contract · Aug 2023–Mar 2024",
       ref: { label: "pillarperformance.com", url: "https://pillarperformance.com/" },
       sections: [
@@ -226,12 +246,20 @@ const ICONS = {
   pulse: '<path d="M3 12h4l3-7 4 14 3-7h4"/>'
 };
 
+function driveRow(c) {
+  return PDF && c.drive ? `<div class="sec"><p class="lab">Video examples on Google Drive</p><div class="drivelinks">${c.drive.map(d => `<a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a>`).join("")}</div></div>` : "";
+}
+
 function sample(s) {
   const st = `--ar:${s.ar}`;
   if (s.type === "video") {
+    if (PDF) {
+      const u = s.drive || DRIVE_ALL;
+      return `<figure style="${st}"><a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><div class="media"><img src="../media/${s.poster}" alt="${esc(s.cap)}"><span class="play" aria-hidden="true">▶</span></div></a><figcaption>${esc(s.cap)} <a href="${esc(u)}" target="_blank" rel="noopener">Watch on Google Drive ↗</a></figcaption></figure>`;
+    }
     return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="../media/${s.poster}"><source src="../media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
   }
-  return `<figure style="${st}"><button class="zoom" type="button" data-full="../media/${s.src}" data-cap="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><div class="media"><img src="../media/${s.src}" alt="${esc(s.cap)}" loading="lazy"></div></button><figcaption>${esc(s.cap)}${s.note ? `<span class="note">${esc(s.note)}</span>` : ""}</figcaption></figure>`;
+  return `<figure style="${st}"><button class="zoom" type="button" data-full="../media/${s.src}" data-cap="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><div class="media"><img src="../media/${s.src}" alt="${esc(s.cap)}" loading="${PDF ? 'eager' : 'lazy'}"></div></button><figcaption>${esc(s.cap)}${s.note ? `<span class="note">${esc(s.note)}</span>` : ""}</figcaption></figure>`;
 }
 
 function link(l, cls) {
@@ -264,7 +292,7 @@ function band(c) {
       <p class="tag">${esc(c.sector)} · ${esc(c.region)}</p>
       <h3>${esc(c.name)}</h3>${c.was ? `<p class="was">${esc(c.was)}</p>` : ""}
       <p class="eng">${esc(c.eng)}</p>
-      ${c.sections.map(section).join("")}
+      ${c.sections.map(section).join("")}${driveRow(c)}
       <p class="ref">Reference: <a href="${esc(c.ref.url)}" target="_blank" rel="noopener">${esc(c.ref.label)} ↗</a></p>
     </div>
     <div class="gal">${c.samples.map(sample).join("")}</div>
@@ -325,6 +353,20 @@ document.getElementById("app").addEventListener("click", e => {
   document.body.appendChild(lb);
   lb.querySelector("button").focus();
 });
+
+if (PDF) {
+  const links = [["Ecommerce examples", DRIVE_ECOM], ["All ad examples", DRIVE_ALL]];
+  const end = document.getElementById("contact");
+  const box = document.createElement("div");
+  box.className = "wrap";
+  box.innerHTML = `<section class="drivebox in"><h2 class="kicker">Ad examples on Google Drive</h2><p>Videos and full-size creative that can't play inside a PDF.</p><div class="drivelinks">${links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div></section>`;
+  end.parentElement.before(box);
+  document.querySelectorAll("a[href]").forEach(a => {
+    const h = a.getAttribute("href");
+    if (/^(https?:|mailto:|tel:|#)/.test(h)) return;
+    a.setAttribute("href", new URL(h, "https://kongrus.github.io/portfolio/ecommerce/").href);
+  });
+}
 </script>
 
 </body></html>
