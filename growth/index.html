@@ -217,11 +217,8 @@ a{color:inherit}
 <script>
 // ===== Google Drive examples (used in the PDF version, where videos cannot play) =====
 const PDF = /[?&]pdf(=|&|$)/.test(location.search);
-const gf = id => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
 const gd = id => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
 const DRIVE_ALL = gd("1OcoQXyk-G7eioGQdUnrD4IqQLRHlZvoj");
-const DRIVE_ECOM = gd("17_BQvu84fR6vPhcBnL_7zYGEq1uqi1RN");
-const DRIVE_LEAD = gd("1z1ID9VRRx1gHoo1ZvVhc-j-ti28y7OlZ");
 // ===== Content: edit numbers, copy and links here =====
 // Links with an empty url render as a dashed "add link" placeholder until you fill them in.
 const D = {
@@ -233,7 +230,7 @@ const D = {
     linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/kostya-s/" }
   },
   cases: [
-    { id: "tmrw", tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
+    { id: "tmrw", nodrive: true, tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
       title: "Supporting TMRW's soft launch and first 150 customers",
       facts: ["First 10 hires", "Joined pre-launch", "First 150 customers supported"],
       lead: "I joined TMRW before its soft launch as one of the first 10 hires. I helped with the initial launch and set up the CRM and automations supporting the company's first 150 customers.",
@@ -282,7 +279,7 @@ const D = {
         { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
       ] }
   ],
-  earlier: [{ id: "playlab", tint: "--t-skip", name: "Playlab Games", sector: "Mobile games", region: "Thailand",
+  earlier: [{ id: "playlab", nodrive: true, tint: "--t-skip", name: "Playlab Games", sector: "Mobile games", region: "Thailand",
     eng: "User Acquisition and Live Operations Manager · Sep 2015–Sep 2017",
     refs: [],
     sections: [
@@ -292,7 +289,7 @@ const D = {
       { label: "What I did", bullets: ["Mobile user acquisition for casual and mid-core titles", "A/B testing and optimising in-game offers", "Designing, creating and running in-game events", "App store optimisation", "Coordinating with iTunes and Google Play for two Editor's Choice titles"] }
     ],
     samples: [] },
-    { id: "arkavis", tint: "--t-more", name: "Arkavis Siam", sector: "Mobile games", region: "Thailand",
+    { id: "arkavis", nodrive: true, tint: "--t-more", name: "Arkavis Siam", sector: "Mobile games", region: "Thailand",
     eng: "Marketing Assistant · Jul 2013–Mar 2014",
     refs: [],
     sections: [
@@ -343,14 +340,14 @@ const ICONS = {
 };
 
 function driveRow(c) {
-  return PDF && c.drive ? `<div class="sec"><p class="lab">Video examples on Google Drive</p><div class="drivelinks">${c.drive.map(d => `<a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a>`).join("")}</div></div>` : "";
+  return PDF && !c.nodrive ? `<div class="sec"><div class="drivelinks"><a href="${DRIVE_ALL}" target="_blank" rel="noopener">More examples on Google Drive ↗</a></div></div>` : "";
 }
 
 function sample(s) {
   const st = `--ar:${s.ar}`;
   if (s.type === "video") {
     if (PDF) {
-      const u = s.drive || DRIVE_ALL;
+      const u = DRIVE_ALL;
       return `<figure style="${st}"><a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><div class="media"><img src="../media/${s.poster}" alt="${esc(s.cap)}"><span class="play" aria-hidden="true">▶</span></div></a><figcaption>${esc(s.cap)} <a href="${esc(u)}" target="_blank" rel="noopener">Watch on Google Drive ↗</a></figcaption></figure>`;
     }
     return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="../media/${s.poster}"><source src="../media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
@@ -476,7 +473,7 @@ document.getElementById("app").addEventListener("click", e => {
 });
 
 if (PDF) {
-  const links = [["Ecommerce examples", DRIVE_ECOM], ["Lead generation examples", DRIVE_LEAD], ["All ad examples", DRIVE_ALL]];
+  const links = [["All ad examples on Google Drive", DRIVE_ALL]];
   const end = document.getElementById("contact");
   const box = document.createElement("div");
   box.className = "wrap";

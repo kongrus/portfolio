@@ -167,11 +167,8 @@ a{color:inherit}
 <script>
 // ===== Google Drive examples (used in the PDF version, where videos cannot play) =====
 const PDF = /[?&]pdf(=|&|$)/.test(location.search);
-const gf = id => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
 const gd = id => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
 const DRIVE_ALL = gd("1OcoQXyk-G7eioGQdUnrD4IqQLRHlZvoj");
-const DRIVE_ECOM = gd("17_BQvu84fR6vPhcBnL_7zYGEq1uqi1RN");
-const DRIVE_LEAD = gd("1z1ID9VRRx1gHoo1ZvVhc-j-ti28y7OlZ");
 // ===== Content: edit numbers, copy and links here =====
 // Links with an empty url render as a dashed "add link" placeholder until you fill them in.
 const D = {
@@ -214,7 +211,7 @@ const D = {
         { src: "ag1-ad4.webp", ar: "246/401", cap: "Video ad still: mental clarity and gut health" },
         { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
       ] },
-    { id: "pillar", drive: [["Pillar: Black Friday animation", gf("1sYyc_MjW7j2BmlqSviF1fKN7HhnIQx9t")], ["Pillar: Black Friday animation 2", gf("1ALAUBCrBsVGnAiQMlVw1_oEm-fmYwdoU")]], tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe",
+    { id: "pillar", tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe",
       eng: "Performance Marketing Lead · Contract · Aug 2023–Mar 2024",
       ref: { label: "pillarperformance.com", url: "https://pillarperformance.com/" },
       sections: [
@@ -247,14 +244,14 @@ const ICONS = {
 };
 
 function driveRow(c) {
-  return PDF && c.drive ? `<div class="sec"><p class="lab">Video examples on Google Drive</p><div class="drivelinks">${c.drive.map(d => `<a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a>`).join("")}</div></div>` : "";
+  return PDF && !c.nodrive ? `<div class="sec"><div class="drivelinks"><a href="${DRIVE_ALL}" target="_blank" rel="noopener">More examples on Google Drive ↗</a></div></div>` : "";
 }
 
 function sample(s) {
   const st = `--ar:${s.ar}`;
   if (s.type === "video") {
     if (PDF) {
-      const u = s.drive || DRIVE_ALL;
+      const u = DRIVE_ALL;
       return `<figure style="${st}"><a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><div class="media"><img src="../media/${s.poster}" alt="${esc(s.cap)}"><span class="play" aria-hidden="true">▶</span></div></a><figcaption>${esc(s.cap)} <a href="${esc(u)}" target="_blank" rel="noopener">Watch on Google Drive ↗</a></figcaption></figure>`;
     }
     return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="../media/${s.poster}"><source src="../media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
@@ -355,7 +352,7 @@ document.getElementById("app").addEventListener("click", e => {
 });
 
 if (PDF) {
-  const links = [["Ecommerce examples", DRIVE_ECOM], ["All ad examples", DRIVE_ALL]];
+  const links = [["All ad examples on Google Drive", DRIVE_ALL]];
   const end = document.getElementById("contact");
   const box = document.createElement("div");
   box.className = "wrap";

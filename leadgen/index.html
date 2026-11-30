@@ -196,11 +196,8 @@ a{color:inherit}
 <script>
 // ===== Google Drive examples (used in the PDF version, where videos cannot play) =====
 const PDF = /[?&]pdf(=|&|$)/.test(location.search);
-const gf = id => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
 const gd = id => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
 const DRIVE_ALL = gd("1OcoQXyk-G7eioGQdUnrD4IqQLRHlZvoj");
-const DRIVE_ECOM = gd("17_BQvu84fR6vPhcBnL_7zYGEq1uqi1RN");
-const DRIVE_LEAD = gd("1z1ID9VRRx1gHoo1ZvVhc-j-ti28y7OlZ");
 // ===== Content: edit numbers, copy and links here =====
 // Links with an empty url render as a dashed "add link" placeholder until you fill them in.
 const D = {
@@ -242,7 +239,7 @@ const D = {
         { src: "umbrella-ad2.webp", ar: "379/667", cap: "UGC-style ad: paid through super" },
         { src: "umbrella-ad3.webp", ar: "556/954", cap: "Static ad: income protection" }
       ] },
-    { id: "humanli", drive: [["Humanli Lead Gen ad", gf("1xtsYD4rcVV9OTP42TKL_5IxgsmxNBQq0")], ["Humanli Lead Gen ad 2", gf("1fHK8KJsWK-amESZeUjBWbNdRB2whWNiU")], ["Humanli VSL", gf("1F4iLMKBOX-j8Oiub-euN7nW3iVCftcKy")]], tint: "--t-tmrw", name: "Humanli", was: "Humanli Wellness", sector: "Health coaching", region: "Australia",
+    { id: "humanli", tint: "--t-tmrw", name: "Humanli", was: "Humanli Wellness", sector: "Health coaching", region: "Australia",
       eng: "Growth Marketing Consultant · Freelance · Jun 2020–Feb 2025",
       refs: [],
       sections: [
@@ -251,9 +248,9 @@ const D = {
         { label: "What I did", bullets: ["Set up and optimised GoHighLevel funnels, offers and automations", "Managed campaigns on YouTube, Meta and TikTok in the Australian market"] }
       ],
       samples: [
-        { type: "video", src: "humanli-ad.mp4", drive: DRIVE_LEAD, poster: "humanli-ad-poster.jpg", ar: "9/16", cap: "Vertical social ad" },
-        { type: "video", src: "humanli-leadgen.mp4", drive: DRIVE_LEAD, poster: "humanli-leadgen-poster.jpg", ar: "16/9", cap: "Lead-gen video ad" },
-        { type: "video", src: "humanli-vsl.mp4", drive: gf("1F4iLMKBOX-j8Oiub-euN7nW3iVCftcKy"), poster: "humanli-vsl-poster.jpg", ar: "16/9", cap: "VSL (video sales letter)" }
+        { type: "video", src: "humanli-ad.mp4", poster: "humanli-ad-poster.jpg", ar: "9/16", cap: "Vertical social ad" },
+        { type: "video", src: "humanli-leadgen.mp4", poster: "humanli-leadgen-poster.jpg", ar: "16/9", cap: "Lead-gen video ad" },
+        { type: "video", src: "humanli-vsl.mp4", poster: "humanli-vsl-poster.jpg", ar: "16/9", cap: "VSL (video sales letter)" }
       ] },
     { id: "yfom", tint: "--t-yfom", name: "YourFirmOurMarketing", sector: "Personal-injury law", region: "United States",
       eng: "Lead Media Buyer, YouTube · Contract · Feb–Jun 2021",
@@ -264,11 +261,11 @@ const D = {
         { label: "What I did", bullets: ["Set up, optimised and managed GoHighLevel landing pages and automations for 60+ clients", "Wrote ad copy and YouTube video ad scripts"] }
       ],
       samples: [
-        { type: "video", src: "pi-youtube.mp4", drive: gf("1RDQhGkn77p-9YF0YV6XX89pF2s0A8XxP"), poster: "pi-youtube-poster.jpg", ar: "16/9", cap: "YouTube ad for personal-injury firms. I wrote the script." }
+        { type: "video", src: "pi-youtube.mp4", poster: "pi-youtube-poster.jpg", ar: "16/9", cap: "YouTube ad for personal-injury firms. I wrote the script." }
       ] }
   ],
   supporting: [
-    { id: "skip", drive: [["Skip: UGC ad", gf("1ugoIfLIhJUX_X2uqJbAhcu-zdq4ZHEs-")], ["Skip: prospecting video ad", gf("1BfSSr4pjDawWss-GNHiTlA42yVgOR0nG")], ["Skip: ad animation", gf("1KyxjjuCRN44AsHsX5v3d_QMSrNlrAz-2")], ["Skip: trust-driven retargeting ad", gf("1W1lkv_-dMHoMLXzKdElplU26VPpa4eZb")]], tint: "--t-skip", name: "Skip Loans", was: "Sucasa", sector: "Home loans", region: "Australia",
+    { id: "skip", tint: "--t-skip", name: "Skip Loans", was: "Sucasa", sector: "Home loans", region: "Australia",
       eng: "Paid Acquisition Lead · Contract · Jan 2022–Jan 2023",
       refs: [{ label: "skiploans.com.au", url: "https://skiploans.com.au/" }],
       sections: [
@@ -295,17 +292,17 @@ const D = {
         { label: "My responsibility", text: "GoHighLevel funnels and automations, landing pages, ad copy and video scripts for several brokers." },
         { label: "Results", kpis: [["~A$30", "cost per lead"], ["~A$60", "cost per booked appointment"]] }
       ],
-      samples: [{ type: "video", src: "creditstream-nurse.mp4", drive: gf("11zpWaPXPF8gHxKRTLRkTiPgDSTnbOO1p"), poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Nurse offer video. I scripted this ad." }],
+      samples: [{ type: "video", src: "creditstream-nurse.mp4", poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Nurse offer video. I scripted this ad." }],
       more: [
         { src: "cs-ad1.webp", ar: "1/1", cap: "Credit Stream: plain-text ad" },
         { src: "cs-ad2.webp", ar: "4/5", cap: "Credit Stream: savings hook" },
         { src: "cs-ad3.webp", ar: "9/16", cap: "Credit Stream: refinance ad" },
         { src: "cs-page.webp", ar: "1200/694", cap: "Credit Stream: nurse landing page" },
         { src: "foxco-ad1.webp", ar: "1/1", cap: "Fox & Co Finance: first-home buyer ad" },
-        { type: "video", src: "foxco-ad.mp4", drive: gf("1IKJp4Cyyus7ADDhwncp_kWAQIMN-fltZ"), poster: "foxco-ad-poster.jpg", ar: "1/1", cap: "Fox & Co Finance: ad read" }
+        { type: "video", src: "foxco-ad.mp4", poster: "foxco-ad-poster.jpg", ar: "1/1", cap: "Fox & Co Finance: ad read" }
       ] }
   ],
-  lifecycle: { id: "tmrw", tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
+  lifecycle: { id: "tmrw", nodrive: true, tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
     title: "Supporting TMRW's soft launch and first 150 customers",
     facts: ["First 10 hires", "Joined pre-launch", "First 150 customers supported"],
     lead: "I joined TMRW before its soft launch as one of the first 10 hires. I helped with the initial launch and set up the CRM and automations supporting the company's first 150 customers.",
@@ -335,14 +332,14 @@ const ICONS = {
 };
 
 function driveRow(c) {
-  return PDF && c.drive ? `<div class="sec"><p class="lab">Video examples on Google Drive</p><div class="drivelinks">${c.drive.map(d => `<a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a>`).join("")}</div></div>` : "";
+  return PDF && !c.nodrive ? `<div class="sec"><div class="drivelinks"><a href="${DRIVE_ALL}" target="_blank" rel="noopener">More examples on Google Drive ↗</a></div></div>` : "";
 }
 
 function sample(s) {
   const st = `--ar:${s.ar}`;
   if (s.type === "video") {
     if (PDF) {
-      const u = s.drive || DRIVE_ALL;
+      const u = DRIVE_ALL;
       return `<figure style="${st}"><a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><div class="media"><img src="../media/${s.poster}" alt="${esc(s.cap)}"><span class="play" aria-hidden="true">▶</span></div></a><figcaption>${esc(s.cap)} <a href="${esc(u)}" target="_blank" rel="noopener">Watch on Google Drive ↗</a></figcaption></figure>`;
     }
     return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="../media/${s.poster}"><source src="../media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
@@ -471,7 +468,7 @@ document.getElementById("app").addEventListener("click", e => {
 });
 
 if (PDF) {
-  const links = [["Lead generation examples", DRIVE_LEAD], ["All ad examples", DRIVE_ALL]];
+  const links = [["All ad examples on Google Drive", DRIVE_ALL]];
   const end = document.getElementById("contact");
   const box = document.createElement("div");
   box.className = "wrap";
