@@ -165,7 +165,8 @@ a{color:inherit}
 .career{padding-block:8px 24px;display:grid;gap:14px}
 .career p{font-size:17px;line-height:1.6;max-width:70ch}
 .linkband .links{display:flex;flex-wrap:wrap;gap:10px}
-.cards.solo{grid-template-columns:minmax(0,760px)}
+.cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.cards.duo{grid-template-columns:minmax(0,1fr)}}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .flow span{background:var(--on-tint);border-radius:999px;padding:6px 11px;font:600 12.5px/1.2 var(--f-body)}
 .flow i{font-style:normal;opacity:.6}
@@ -204,7 +205,6 @@ const D = {
   name: "Konstantin Grusnewitsch",
   role: "Growth marketing across acquisition, conversion and lifecycle",
   intro: "I have 13+ years in marketing, and I work hands-on: running paid acquisition, testing offers, funnels and creative, and building the CRM and automation that follow up with customers. The case studies below show how those pieces connect.",
-  meta: "Bangkok, GMT+7 · English, German, Russian · Available for full-time opportunities",
   links: {
     cv:       { label: "Growth CV", url: "" },                   // add link to the general growth CV
     linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/kostya-s/" }
@@ -256,7 +256,7 @@ const D = {
         { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
       ] }
   ],
-  playlab: { id: "playlab", tint: "--t-skip", name: "Playlab Games", sector: "Mobile games", region: "Thailand",
+  earlier: [{ id: "playlab", tint: "--t-skip", name: "Playlab Games", sector: "Mobile games", region: "Thailand",
     eng: "User Acquisition and Live Operations Manager · Sep 2015–Sep 2017",
     refs: [],
     sections: [
@@ -266,6 +266,14 @@ const D = {
       { label: "What I did", bullets: ["Mobile user acquisition for casual and mid-core titles", "A/B testing and optimising in-game offers", "Designing, creating and running in-game events", "App store optimisation", "Coordinating with iTunes and Google Play for two Editor's Choice titles"] }
     ],
     samples: [] },
+    { id: "arkavis", tint: "--t-more", name: "Arkavis Siam", sector: "Mobile games", region: "Thailand",
+    eng: "Marketing Assistant · Jul 2013–Mar 2014",
+    refs: [],
+    sections: [
+      { label: "My responsibility", text: "All marketing activities for independent mobile games." },
+      { label: "What I did", bullets: ["Soft launched 3 independent mobile games", "Website and social media management", "Paid acquisition via Facebook Ads", "Mobile game analytics", "Copywriting for app descriptions and blogs", "PR and game booths at conferences", "Editing game trailers and artwork"] }
+    ],
+    samples: [] }],
   systems: [
     { tint: "--t-yfom", name: "Onboarding and reminder sequence",
       sections: [
@@ -291,7 +299,7 @@ const D = {
     { t: "Measurement", p: "Analytics, KPI reporting and interpreting campaign performance", see: [["AG1", "#ag1"], ["Insurance launch", "#umbrella"]] },
     { t: "Marketing operations", p: "CRM setup, migrations, integrations and automation", see: [["TMRW", "#tmrw"]] }
   ],
-  career: "I started in mobile games at Playlab, running user acquisition and live operations for Editor's Choice casual games, then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth: CRM migrations, lifecycle communication and automation at TMRW.",
+  career: "I started in mobile games: all marketing for independent titles at Arkavis, then user acquisition and live operations for Editor's Choice casual games at Playlab. I then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth: CRM migrations, lifecycle communication and automation at TMRW.",
   contact: { email: "Kogrus@pm.me", phone: "+66954423426", location: "Bangkok, Thailand · GMT+7", availability: "Available for full-time opportunities" }
 };
 
@@ -386,14 +394,13 @@ document.getElementById("app").innerHTML = `
     <h1>${esc(D.name)}</h1>
     <p class="role">${esc(D.role)}</p>
     <p class="intro">${esc(D.intro)}</p>
-    <p class="meta">${esc(D.meta)}</p>
     <div class="links">${link(D.links.cv)}${link(D.links.linkedin)}<a href="mailto:${esc(D.contact.email)}">Email</a></div>
   </header></div>
 
   ${D.cases.map(band).join("")}
 
   <div class="wrap"><div class="divider sm in"><h2>Earlier work</h2><p>Where I started</p></div></div>
-  <div class="wrap"><div class="cards solo in">${card(D.playlab)}</div></div>
+  <div class="wrap"><div class="cards duo in">${D.earlier.map(card).join("")}</div></div>
 
   <div class="wrap"><div class="divider sm in"><h2>Systems I built</h2><p>Lifecycle and operations examples</p></div></div>
   <div class="wrap"><div class="cards in">${D.systems.map(x => `<article class="card" style="--tint:var(${x.tint})"><p class="tag">System</p><h3>${esc(x.name)}</h3>${x.sections.map(section).join("")}${x.flow.length ? `<div class="flow" aria-label="Flow">${x.flow.map(f => `<span>${esc(f)}</span>`).join("<i aria-hidden=\"true\">→</i>")}</div>` : ""}</article>`).join("")}</div></div>
