@@ -167,7 +167,8 @@ const D = {
   nav: {
     cv:       { label: "Download CV", url: "" },                 // add link to the general ecommerce CV
     linkedin: { label: "LinkedIn",    url: "https://www.linkedin.com/in/kostya-s/" },
-    leadgen:  { label: "Lead Generation", url: "../leadgen/" }
+    leadgen:  { label: "Lead Generation", url: "../leadgen/" },
+    growth:   { label: "Growth Marketing", url: "../growth/" }
   },
   own: [
     { t: "Paid acquisition", p: "Strategy, buying and scaling across the major ad platforms.", chips: ["Meta", "Google Search", "Bing", "Amazon"], tint: "--t-umbrella", icon: "chart" },
@@ -242,7 +243,7 @@ function link(l, cls) {
 function navHtml(current) {
   const N = D.nav, c = D.contact;
   const here = `<a href="./"${current ? ' aria-current="page"' : ""}>Ecommerce</a>`;
-  return `<nav class="nav" aria-label="Portfolio links">${here}${link(N.leadgen)}${link(N.cv)}${link(N.linkedin)}<a href="mailto:${esc(c.email)}">Email</a></nav>`;
+  return `<nav class="nav" aria-label="Portfolio links">${here}${link(N.leadgen)}${link(N.growth)}${link(N.cv)}${link(N.linkedin)}<a href="mailto:${esc(c.email)}">Email</a></nav>`;
 }
 
 function section(x) {

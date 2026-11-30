@@ -165,6 +165,10 @@ a{color:inherit}
 .career{padding-block:8px 24px;display:grid;gap:14px}
 .career p{font-size:17px;line-height:1.6;max-width:70ch}
 .linkband .links{display:flex;flex-wrap:wrap;gap:10px}
+.cards.solo{grid-template-columns:minmax(0,760px)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--on-tint);border-radius:999px;padding:6px 11px;font:600 12.5px/1.2 var(--f-body)}
+.flow i{font-style:normal;opacity:.6}
 /* supporting cards, optional galleries */
 .divider.sm h2{font-size:clamp(28px,4vw,44px)}
 .cards{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:8px 40px}
@@ -252,6 +256,33 @@ const D = {
         { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
       ] }
   ],
+  playlab: { id: "playlab", tint: "--t-skip", name: "Playlab Games", sector: "Mobile games", region: "Thailand",
+    eng: "User Acquisition and Live Operations Manager · Sep 2015–Sep 2017",
+    refs: [],
+    sections: [
+      { label: "Business context", text: "Editor's Choice and award-winning casual games." },
+      { label: "My responsibility", text: "Managing user acquisition campaigns and the live operations team." },
+      { label: "Results", kpis: [["100k+", "daily active users supported through live operations"], ["835k+", "followers across social media and customer support"]] },
+      { label: "What I did", bullets: ["Mobile user acquisition for casual and mid-core titles", "A/B testing and optimising in-game offers", "Designing, creating and running in-game events", "App store optimisation", "Coordinating with iTunes and Google Play for two Editor's Choice titles"] }
+    ],
+    samples: [] },
+  systems: [
+    { tint: "--t-yfom", name: "Onboarding and reminder sequence",
+      sections: [
+        { label: "How it works", text: "Users move through an onboarding sequence, and reminders prompt them to complete each step. Users who stall are escalated." },
+        { label: "My contribution", text: "I built this system." }
+      ], flow: ["Onboarding sequence", "Reminder at each step", "Escalation"] },
+    { tint: "--t-tmrw", name: "Staff kanban board and notifications",
+      sections: [
+        { label: "How it works", text: "An internal kanban board and notification system lets staff follow each user's journey and see when a user needs escalation." },
+        { label: "My contribution", text: "I built this system." }
+      ], flow: ["User journey", "Kanban board", "Staff notification", "Escalation"] },
+    { tint: "--t-more", name: "Shipment tracking system",
+      sections: [
+        { label: "How it works", text: "A shipment tracking system alongside the customer journey." },
+        { label: "My contribution", text: "I built this system." }
+      ], flow: [] }
+  ],
   deeper: { text: "Deeper advertising examples are in the specialist portfolios.", links: [{ label: "Ecommerce portfolio", url: "../ecommerce/" }, { label: "Lead generation portfolio", url: "../leadgen/" }] },
   capabilities: [
     { t: "Acquisition", p: "Paid media, creative, copy and international launches", see: [["AG1", "#ag1"], ["Insurance launch", "#umbrella"]] },
@@ -260,7 +291,7 @@ const D = {
     { t: "Measurement", p: "Analytics, KPI reporting and interpreting campaign performance", see: [["AG1", "#ag1"], ["Insurance launch", "#umbrella"]] },
     { t: "Marketing operations", p: "CRM setup, migrations, integrations and automation", see: [["TMRW", "#tmrw"]] }
   ],
-  career: "I started in mobile games and acquisition, then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth: CRM migrations, lifecycle communication and automation at TMRW.",
+  career: "I started in mobile games at Playlab, running user acquisition and live operations for Editor's Choice casual games, then moved into subscription e-commerce at AG1, where I scaled paid acquisition and ran weekly creative, offer and landing-page tests. From there I built lead generation funnels and CRM follow-up for finance, insurance, legal and health brands. My recent work is broader growth: CRM migrations, lifecycle communication and automation at TMRW.",
   contact: { email: "Kogrus@pm.me", phone: "+66954423426", location: "Bangkok, Thailand · GMT+7", availability: "Available for full-time opportunities" }
 };
 
@@ -335,7 +366,7 @@ function card(c) {
     ${head(c)}
     ${c.sections.map(section).join("")}
     ${refs(c)}
-    <div class="gal one">${c.samples.map(sample).join("")}</div>
+    ${c.samples.length ? `<div class="gal one">${c.samples.map(sample).join("")}</div>` : ""}
     ${c.more ? `<details class="more"><summary>More creative examples</summary><div class="gal">${c.more.map(sample).join("")}</div></details>` : ""}
   </article>`;
 }
@@ -360,6 +391,12 @@ document.getElementById("app").innerHTML = `
   </header></div>
 
   ${D.cases.map(band).join("")}
+
+  <div class="wrap"><div class="divider sm in"><h2>Earlier work</h2><p>Where I started</p></div></div>
+  <div class="wrap"><div class="cards solo in">${card(D.playlab)}</div></div>
+
+  <div class="wrap"><div class="divider sm in"><h2>Systems I built</h2><p>Lifecycle and operations examples</p></div></div>
+  <div class="wrap"><div class="cards in">${D.systems.map(x => `<article class="card" style="--tint:var(${x.tint})"><p class="tag">System</p><h3>${esc(x.name)}</h3>${x.sections.map(section).join("")}${x.flow.length ? `<div class="flow" aria-label="Flow">${x.flow.map(f => `<span>${esc(f)}</span>`).join("<i aria-hidden=\"true\">→</i>")}</div>` : ""}</article>`).join("")}</div></div>
 
   <section class="linkband"><div class="in wrap"><p>${esc(D.deeper.text)}</p><div class="links">${D.deeper.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)} →</a>`).join("")}</div></div></section>
 

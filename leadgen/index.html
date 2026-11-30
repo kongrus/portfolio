@@ -191,6 +191,7 @@ const D = {
   ],
   nav: {
     ecommerce: { label: "Ecommerce", url: "../ecommerce/" },
+    growth:    { label: "Growth Marketing", url: "../growth/" },
     cv:        { label: "Download CV", url: "" },               // add link to the lead-generation CV
     linkedin:  { label: "LinkedIn", url: "https://www.linkedin.com/in/kostya-s/" }
   },
@@ -322,7 +323,7 @@ function link(l) {
 
 function navHtml(current) {
   const N = D.nav, c = D.contact;
-  return `<nav class="nav" aria-label="Portfolio links">${link(N.ecommerce)}<a href="./"${current ? ' aria-current="page"' : ""}>Lead Generation</a>${link(N.cv)}${link(N.linkedin)}<a href="mailto:${esc(c.email)}">Email</a></nav>`;
+  return `<nav class="nav" aria-label="Portfolio links">${link(N.ecommerce)}<a href="./"${current ? ' aria-current="page"' : ""}>Lead Generation</a>${link(N.growth)}${link(N.cv)}${link(N.linkedin)}<a href="mailto:${esc(c.email)}">Email</a></nav>`;
 }
 
 function section(x) {
