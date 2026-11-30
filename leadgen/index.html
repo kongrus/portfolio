@@ -151,7 +151,7 @@ a{color:inherit}
 .band h3.h-long{font-size:clamp(26px,3.1vw,42px);overflow-wrap:anywhere}
 /* supporting cards, optional galleries */
 .divider.sm h2{font-size:clamp(28px,4vw,44px)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:8px 40px}
+.cards{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:8px 40px}
 .card{background:var(--tint);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card h3{font:800 clamp(24px,2.4vw,32px)/1 var(--f-display);letter-spacing:-.02em}
 .card .tag{font:600 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -166,7 +166,7 @@ a{color:inherit}
 .card li{padding-left:16px;position:relative}
 .card li::before{content:"+";position:absolute;left:0;font-weight:600}
 .card .ref{font-size:13.5px;color:var(--muted)}
-.card .gal{columns:1;margin-top:auto}
+.card .gal{columns:1}
 .card .gal figure{margin:0}
 .card .gal .media{max-width:280px}
 .more{margin-top:6px}
@@ -222,7 +222,7 @@ const D = {
       eng: "Growth Marketing Consultant · Freelance · Jun 2020–Feb 2025",
       refs: [],
       sections: [
-        { label: "Business context", text: "A health coaching business that grew from one practitioner to $50k+ MRR before being acquired by TMRW." },
+        { label: "Business context", html: 'A health coaching business that grew from one practitioner to $50k+ MRR before being acquired by <a href="https://www.startmytomorrow.com/" target="_blank" rel="noopener">TMRW</a>.' },
         { label: "Results", kpis: [["30k+", "newsletter and Facebook group leads"], ["< $4", "average cost per lead"]] },
         { label: "What I did", bullets: ["Set up and optimised GoHighLevel funnels, offers and automations", "Managed campaigns on YouTube, Meta and TikTok in the Australian market"] }
       ],
@@ -244,14 +244,18 @@ const D = {
       ] }
   ],
   supporting: [
-    { id: "skip", tint: "--t-skip", name: "Skip Loans", was: "formerly Sucasa", sector: "Home loans", region: "Australia",
+    { id: "skip", tint: "--t-skip", name: "Skip Loans", was: "Sucasa", sector: "Home loans", region: "Australia",
       eng: "Paid Acquisition Lead · Contract · Jan 2022–Jan 2023",
       refs: [{ label: "skiploans.com.au", url: "https://skiploans.com.au/" }],
       sections: [
         { label: "Results", kpis: [["$0 → A$100k+", "monthly ad spend in 6 months"]] },
         { label: "What I did", bullets: ["Launched and scaled Meta and Google Search from the first dollar", "A/B tested landing pages and static and video creative", "Wrote ad copy for a heavily regulated industry"] }
       ],
-      samples: [{ src: "skip-ad1.webp", ar: "4/5", cap: "Static ad: deposit hook" }] },
+      samples: [{ src: "skip-ad1.webp", ar: "4/5", cap: "Static ad: deposit hook" }],
+      more: [
+        { src: "skip-ad2.webp", ar: "1/1", cap: "Static ad: renting vs owning" },
+        { src: "skip-page.webp", ar: "1200/785", cap: "Website" }
+      ] },
     { id: "crypto", tint: "--t-crypto", name: "Crypto Research Australia", sector: "Crypto research and consulting", region: "Australia",
       eng: "Contractor",
       refs: [{ label: "cryptoresearch.com.au", url: "https://www.cryptoresearch.com.au/" }, { label: "Landing page", url: "https://www.cryptoresearch.com.au/bhs" }],
@@ -265,9 +269,17 @@ const D = {
       refs: [{ label: "creditstream.com.au", url: "https://creditstream.com.au/" }, { label: "foxcofinance.au", url: "https://www.foxcofinance.au/" }],
       sections: [
         { label: "My responsibility", text: "GoHighLevel funnels and automations, landing pages, ad copy and video scripts for several brokers." },
-        { label: "Results", kpis: [["A$25", "cost per lead"], ["A$50", "cost per booked appointment"]] }
+        { label: "Results", kpis: [["~A$30", "cost per lead"], ["~A$60", "cost per booked appointment"]] }
       ],
-      samples: [{ type: "video", src: "creditstream-nurse.mp4", poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Nurse offer video. I scripted this ad." }] }
+      samples: [{ type: "video", src: "creditstream-nurse.mp4", poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Nurse offer video. I scripted this ad." }],
+      more: [
+        { src: "cs-ad1.webp", ar: "1/1", cap: "Credit Stream: plain-text ad" },
+        { src: "cs-ad2.webp", ar: "4/5", cap: "Credit Stream: savings hook" },
+        { src: "cs-ad3.webp", ar: "9/16", cap: "Credit Stream: refinance ad" },
+        { src: "cs-page.webp", ar: "1200/694", cap: "Credit Stream: nurse landing page" },
+        { src: "foxco-ad1.webp", ar: "1/1", cap: "Fox & Co Finance: first-home buyer ad" },
+        { type: "video", src: "foxco-ad.mp4", poster: "foxco-ad-poster.jpg", ar: "1/1", cap: "Fox & Co Finance: ad read" }
+      ] }
   ],
   lifecycle: { id: "tmrw", tint: "--t-ag1", name: "TMRW", sector: "Health company", region: "Australia",
     eng: "Growth Marketing Specialist · Full-time · Mar 2025–Apr 2026",
@@ -316,6 +328,7 @@ function navHtml(current) {
 function section(x) {
   let body = "";
   if (x.text) body += `<p>${esc(x.text)}</p>`;
+  if (x.html) body += `<p>${x.html}</p>`;
   if (x.kpis) body += `<div class="kpis">${x.kpis.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>`;
   if (x.bullets) body += `<ul>${x.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`;
   return `<div class="sec"><p class="lab">${esc(x.label)}</p>${body}</div>`;
@@ -353,6 +366,7 @@ function card(c) {
     ${c.sections.map(section).join("")}
     ${refs(c)}
     <div class="gal one">${c.samples.map(sample).join("")}</div>
+    ${c.more ? `<details class="more"><summary>More creative examples</summary><div class="gal">${c.more.map(sample).join("")}</div></details>` : ""}
   </article>`;
 }
 
@@ -379,7 +393,7 @@ document.getElementById("app").innerHTML = `
   <div class="wrap"><div class="divider sm in"><h2>More examples</h2><p>Shorter supporting work</p></div></div>
   <div class="wrap"><div class="cards in">${D.supporting.map(card).join("")}</div></div>
 
-  <div class="wrap"><div class="divider sm in"><h2>CRM and lifecycle</h2><p>Current role</p></div></div>
+  <div class="wrap"><div class="divider sm in"><h2>CRM and lifecycle</h2><p>An example from TMRW</p></div></div>
   ${band(D.lifecycle)}
 
   <section class="linkband"><div class="in wrap"><p>${esc(D.ecomLink.text)}</p><a href="${esc(D.ecomLink.url)}">${esc(D.ecomLink.label)} →</a></div></section>
