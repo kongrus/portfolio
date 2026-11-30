@@ -46,7 +46,7 @@ a{color:inherit}
 .hero .intro{font-size:17px;line-height:1.6;max-width:62ch;color:var(--muted)}
 .hero .facts{display:flex;flex-wrap:wrap;gap:8px}
 .hero .facts span{background:var(--chip);border-radius:999px;padding:7px 13px;font-size:13.5px}
-.big{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:22px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:22px}
 .big b{display:block;font:700 clamp(32px,4.6vw,58px)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .big span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.35}
 
@@ -116,140 +116,101 @@ a{color:inherit}
   .tile.lg{grid-column:span 2}
 }
 @media (max-width:860px){
-  .big{grid-template-columns:repeat(2,minmax(0,1fr))}
   .band .in{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:38px}
   .band.flip .txt{order:0}
 }
 @media (max-width:560px){
+  .big{grid-template-columns:minmax(0,1fr)}
   .bento{grid-template-columns:minmax(0,1fr)}
   .tile.lg{grid-column:auto}
   .tile{min-height:0}
   .tile .glyph{margin-bottom:0}
 }
+
+/* nav + case-study sections */
+.nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px}
+.nav a,.nav .todo{font:600 13.5px/1 var(--f-body);padding:9px 13px;border-radius:999px;text-decoration:none}
+.nav a{background:var(--chip);color:var(--ink)}
+.nav a:hover{text-decoration:underline}
+.nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.nav .todo{border-radius:999px}
+.band .sec{display:grid;gap:6px}
+.band .sec .lab{font:600 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.band .sec > p{font-size:15.5px;line-height:1.5}
+.band .sec ul{border-top:0;padding-top:0}
+.band .sec .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.band .ref{font-size:13.5px;color:var(--muted)}
+.gal figcaption .note{display:block;margin-top:4px;color:var(--ink)}
+.linkband{background:var(--t-more)}
+.linkband .in{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.linkband p{font:700 clamp(20px,2.4vw,28px)/1.2 var(--f-display);letter-spacing:-.02em;max-width:34ch}
+.linkband a{font:600 14px/1 var(--f-body);text-decoration:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px}
+.linkband a:hover{text-decoration:underline}
+.end .nav{padding-top:0}
 </style>
 
 <div id="app"></div>
 
 <script>
 // ===== Content: edit numbers, copy and links here =====
+// Links with an empty url render as a dashed "add link" placeholder until you fill them in.
 const D = {
   name: "Konstantin Grusnewitsch",
-  role: "Performance marketer for e-commerce, paid social and lead generation",
-  intro: "I've run paid acquisition for 13 years, from mobile apps to scaling AG1 from $10k to $1M a month in ad spend. In e-commerce I've scaled supplement and sports-nutrition brands across Meta, Search and Amazon at 3x+ ROAS and launched them into new markets. I write the ads, test the landing pages and offers, then scale what works. I also run lead generation for finance, insurance, legal and health brands.",
-  facts: ["Remote, GMT+7", "English, German, Russian", "Australia, United States, Europe"],
+  role: "Ecommerce growth and paid acquisition",
+  intro: "I've run paid acquisition for 13 years, including scaling AG1 from $10k to $1M a month in ad spend. I've grown supplement and sports-nutrition brands across Meta, Search and Amazon at 3x+ ROAS and launched them into new markets. I write the ads, test the creative, offers and landing pages, then scale what works.",
+  facts: [],
   stats: [
-    ["13", "years in paid advertising"],
-    ["$25M+", "ad spend managed"],
-    ["$70M+", "revenue generated"],
-    ["100+", "ad accounts managed"],
-    ["100k+", "leads generated"]
+    ["$10k → $1M", "AG1 monthly ad spend, scaled over 3 years"],
+    ["3.5x", "AG1 ROAS at ~$300k average monthly spend"],
+    ["5x", "Pillar Meta spend growth in 5 months at 3x+ ROAS"]
   ],
-  // What I own: short title, one line, a few specifics
+  nav: {
+    cv:       { label: "Download CV", url: "" },                 // add link to the general ecommerce CV
+    linkedin: { label: "LinkedIn",    url: "" },                 // add LinkedIn profile URL
+    leadgen:  { label: "Lead Generation", url: "../leadgen/" }
+  },
   own: [
-    { t: "Paid media", p: "Strategy, buying and scaling across every major ad platform.", chips: ["Meta", "YouTube", "Google Search", "TikTok", "Amazon"], tint: "--t-umbrella", icon: "chart", lg: true },
-    { t: "Creative and copy", p: "Hooks, scripts and ads, written and made in-house.", chips: ["Copy in EN + DE", "Video scripts", "Statics", "Editing"], tint: "--t-pillar", icon: "pen", lg: true },
-    { t: "Funnels and CRO", p: "Every step from click to booked call, tested.", chips: ["Landing pages", "A/B tests", "Heatmaps"], tint: "--t-skip", icon: "funnel" },
-    { t: "CRM and automation", p: "Lead routing and follow-up that runs on its own.", chips: ["GoHighLevel", "HubSpot"], tint: "--t-yfom", icon: "flow" },
-    { t: "Regulated offers", p: "Compliant copy that still converts.", chips: ["Home loans", "Insurance", "Legal", "Health"], tint: "--t-tmrw", icon: "shield" },
-    { t: "Market launches", p: "Taking campaigns into new countries from zero.", chips: ["AU", "US", "EU", "Asia"], tint: "--t-crypto", icon: "globe" },
-    { t: "Tracking and analytics", p: "Clean conversion data, so budget goes to what actually converts.", chips: ["GA4", "Google Tag Manager", "Meta Conversions API"], tint: "--t-more", icon: "pulse", lg: true },
-    { t: "SEO and AI search", p: "Info pages that rank and get cited in AI answers.", chips: ["Google", "AI SEO"], tint: "--t-ag1", icon: "search", lg: true }
+    { t: "Paid acquisition", p: "Strategy, buying and scaling across the major ad platforms.", chips: ["Meta", "Google Search", "Bing", "Amazon"], tint: "--t-umbrella", icon: "chart" },
+    { t: "Creative strategy and testing", p: "Weekly testing, briefs and copy that feed the next round.", chips: ["Creative briefs", "Copy in EN + DE", "Statics", "Video scripts"], tint: "--t-pillar", icon: "pen" },
+    { t: "Offers and CRO", p: "Subscription offers and landing pages, tested.", chips: ["Offers", "Landing pages", "A/B tests", "Heatmaps"], tint: "--t-skip", icon: "funnel" },
+    { t: "Measurement and reporting", p: "Clean conversion data and reporting that runs on its own.", chips: ["GA4", "Google Tag Manager", "Meta Conversions API", "Automated reporting"], tint: "--t-more", icon: "pulse" }
   ],
-  groups: [
-    { title: "E-commerce", note: "Supplements and sports nutrition", clients: [
-      { id: "ag1", eng: "Full-time employee, User Acquisition Manager", tint: "--t-ag1", name: "AG1", was: "formerly Athletic Greens", sector: "Supplement subscription", region: "Global", years: "2017 to 2021",
-        links: [{ label: "drinkag1.com", url: "https://drinkag1.com/" }],
-        ctx: "Daily greens supplement, then called Athletic Greens. I ran paid acquisition through its growth years.",
-        kpis: [["$10k → $1M", "monthly ad spend in 3 years"], ["~$300k", "average monthly spend"], ["3.5x", "ROAS at that average"]],
-        bullets: ["Managed all paid channels: Search, Meta and Amazon Shopping", "Wrote ad copy and directed creative with in-house designers and editors", "A/B testing and conversion optimisation of offer landing pages"],
-        samples: [
-          { src: "ag1-ad1.webp", ar: "243/401", cap: "Meta video ad: 75 ingredients" },
-          { src: "ag1-ad2.webp", ar: "242/401", cap: "Meta video ad: the all-in-one daily drink" },
-          { src: "ag1-ad3.webp", ar: "243/401", cap: "Meta video ad: better energy" },
-          { src: "ag1-ad4.webp", ar: "246/401", cap: "Meta video ad: mental clarity and gut health" },
-          { src: "ag1-ad5.webp", ar: "244/401", cap: "Meta video ad: ingredient story" },
-          { src: "ag1-ad6.webp", ar: "247/401", cap: "Meta video ad: immunity support" },
-          { src: "ag1-page.webp", ar: "1200/733", cap: "The AG1 brand today" }
-        ] },
-      { id: "pillar", eng: "Full-time contractor", tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe", years: "2023 to 2024",
-        links: [{ label: "pillarperformance.com", url: "https://pillarperformance.com/" }],
-        ctx: "Australian sports-nutrition brand for endurance athletes, expanding into Europe.",
-        kpis: [["5x", "Meta scale at 3x ROAS in 5 months"], ["$100k+", "Black Friday spend at 3x+ ROAS, the brand's biggest month at the time"], ["$0 → $10k+", "monthly spend in German-speaking Europe in 3 months"]],
-        bullets: ["Managed Meta campaigns across Europe and Australia", "Wrote ad copy in English and German", "Launched the German-speaking market"],
-        samples: [
-          { src: "pillar-ad1.webp", ar: "9/16", cap: "Static ad: recovery benefit" },
-          { src: "pillar-ad2.webp", ar: "1/1", cap: "Static ad: immunity product" },
-          { src: "pillar-ad3.webp", ar: "1/1", cap: "Black Friday offer" },
-          { src: "pillar-page.webp", ar: "1200/748", cap: "Product page" }
-        ] }
-    ]},
-    { title: "Lead generation", note: "Finance, insurance, legal and health", clients: [
-      { id: "skip", eng: "Freelance", tint: "--t-skip", name: "Skip Loans", was: "formerly Sucasa", sector: "Home loans", region: "Australia", years: "2022 to 2023",
-        links: [{ label: "skiploans.com.au", url: "https://skiploans.com.au/" }],
-        ctx: "Home-loan startup for high earners with small deposits. I ran acquisition from the first dollar of spend.",
-        kpis: [["$0 → $100k+", "AUD monthly ad spend in 6 months"], ["Meta + Google Search", "both launched and scaled"]],
-        bullets: ["A/B tested landing pages and creative, static and video", "Wrote and ideated ad copy in a heavily regulated industry", "Analytics, heatmapping and conversion optimisation"],
-        samples: [
-          { src: "skip-ad1.webp", ar: "4/5", cap: "Static ad: deposit hook" },
-          { src: "skip-ad2.webp", ar: "1/1", cap: "Static ad: renting vs owning" },
-          { src: "skip-page.webp", ar: "1200/785", cap: "Website" }
-        ] },
-      { id: "yfom", eng: "Freelance", tint: "--t-yfom", name: "YourFirmOurMarketing", sector: "Personal-injury law", region: "United States", years: "2021 to 2022",
-        links: [{ label: "yourfirmourmarketing.com", url: "https://yourfirmourmarketing.com/" }],
-        ctx: "US agency running YouTube lead generation for personal-injury law firms.",
-        kpis: [["50+", "law firm accounts managed at once"], ["$100k+", "USD monthly YouTube spend"], ["6k", "leads generated in the US"]],
-        bullets: ["Set up, optimised and managed GoHighLevel landing pages and automations for 50+ clients", "Wrote ad copy and YouTube video ad scripts"],
-        samples: [
-          { type: "video", src: "pi-youtube.mp4", poster: "pi-youtube-poster.jpg", ar: "16/9", cap: "YouTube ad for personal-injury firms" }
-        ] },
-      { id: "tmrw", eng: "Contractor", tint: "--t-tmrw", name: "TMRW", was: "formerly Humanli Wellness", sector: "Health coaching", region: "Australia", years: "3 years",
-        links: [{ label: "startmytomorrow.com", url: "https://www.startmytomorrow.com/" }],
-        ctx: "Health coaching business that grew from one practitioner to $50k+ MRR and was acquired by TMRW, a privately funded health company.",
-        kpis: [["30k+", "newsletter and Facebook group leads"], ["< $4", "average cost per lead"], ["$50k+ MRR", "then acquired by privately funded TMRW"]],
-        bullets: ["Set up and optimised GoHighLevel funnels, offers and automations", "Managed campaigns on YouTube, Meta and TikTok in the Australian market"],
-        samples: [
-          { src: "tmrw-page.webp", ar: "1200/694", cap: "TMRW website" },
-          { type: "video", src: "humanli-ad.mp4", poster: "humanli-ad-poster.jpg", ar: "9/16", cap: "Vertical social ad" },
-          { type: "video", src: "humanli-leadgen.mp4", poster: "humanli-leadgen-poster.jpg", ar: "16/9", cap: "Lead-gen video ad" },
-          { type: "video", src: "humanli-vsl.mp4", poster: "humanli-vsl-poster.jpg", ar: "16/9", cap: "VSL (video sales letter)" }
-        ] },
-      { id: "umbrella", eng: "Contractor", tint: "--t-umbrella", name: "Umbrella Insurance Advice", sector: "Life and income-protection insurance", region: "Australia",
-        links: [{ label: "umbrellainsuranceadvice.com", url: "https://umbrellainsuranceadvice.com/" }],
-        ctx: "Insurance advice firm I helped launch from zero: ads, funnel, website and search.",
-        kpis: [["$0 → $100k", "monthly revenue in 7 months"], ["3.2k+", "leads in the first year"], ["1.5k", "booked appointments, about 47% of leads"]],
-        bullets: ["Full-funnel management: conversion rate optimisation and A/B testing", "Copywriting for landing pages, website and ads", "SEO and AI search optimisation for informational insurance pages"],
-        samples: [
-          { src: "umbrella-ad1.webp", ar: "1/1", cap: "Static ad: busy dads" },
-          { src: "umbrella-ad2.webp", ar: "379/667", cap: "UGC-style ad: paid through super" },
-          { src: "umbrella-ad3.webp", ar: "556/954", cap: "Static ad: income protection" },
-          { src: "umbrella-page.webp", ar: "1200/787", cap: "Website" }
-        ] },
-      { id: "crypto", eng: "Contractor", tint: "--t-crypto", name: "Crypto Research Australia", sector: "Crypto research and consulting", region: "Australia",
-        links: [{ label: "cryptoresearch.com.au", url: "https://www.cryptoresearch.com.au/" }, { label: "Landing page", url: "https://www.cryptoresearch.com.au/bhs" }],
-        ctx: "Independent crypto research firm. Meta ads drive sign-ups for a free 15-minute positioning plan, with HubSpot handling the follow-up.",
-        kpis: [["~$50k", "monthly Meta lead spend"], ["$130 AUD", "cost per lead"], ["Full funnel", "ads, landing page and CRM"]],
-        bullets: ["CRM management and automations in HubSpot", "Conversion rate optimisation of the landing page", "Copywriting for ads, video scripts and landing pages", "Created and edited static and video ad creative"],
-        samples: [
-          { src: "cra-ad1.webp", ar: "1/1", cap: "Static ad: free positioning plan" },
-          { src: "cra-ad2.webp", ar: "1/1", cap: "Static ad: hold, cut, avoid" },
-          { src: "cra-page.webp", ar: "1200/1004", cap: "Landing page with quiz" }
-        ] },
-      { id: "more", eng: "Freelance", tint: "--t-more", name: "Credit Stream and Fox & Co Finance", sector: "Mortgage broking", region: "Australia",
-        links: [{ label: "creditstream.com.au", url: "https://creditstream.com.au/" }, { label: "foxcofinance.au", url: "https://www.foxcofinance.au/" }],
-        ctx: "Full-funnel marketing for several mortgage brokers in Australia, including home-loan and refinance offers for nurses and first-home buyers.",
-        kpis: [["$25 AUD", "cost per lead"], ["$50 AUD", "cost per booked appointment"]],
-        bullets: ["Set up GoHighLevel funnels and automations", "Built and optimised landing pages", "Scripted video ads and wrote ad copy"],
-        samples: [
-          { src: "cs-ad1.webp", ar: "1/1", cap: "Credit Stream: plain-text ad" },
-          { src: "cs-ad2.webp", ar: "4/5", cap: "Credit Stream: savings hook" },
-          { src: "cs-ad3.webp", ar: "9/16", cap: "Credit Stream: refinance ad" },
-          { type: "video", src: "creditstream-nurse.mp4", poster: "creditstream-nurse-poster.jpg", ar: "9/16", cap: "Credit Stream: nurse offer video" },
-          { src: "cs-page.webp", ar: "1200/694", cap: "Credit Stream: nurse landing page" },
-          { src: "foxco-ad1.webp", ar: "1/1", cap: "First-home buyer ad" },
-          { type: "video", src: "foxco-ad.mp4", poster: "foxco-ad-poster.jpg", ar: "1/1", cap: "Fox & Co Finance: ad read" }
-        ] }
-    ]}
+  cases: [
+    { id: "ag1", tint: "--t-ag1", name: "AG1", was: "formerly Athletic Greens", sector: "Supplement subscription", region: "Global",
+      eng: "Acquisition Marketing Manager · Full-time · Sep 2017–Jan 2021",
+      ref: { label: "drinkag1.com", url: "https://drinkag1.com/" },
+      sections: [
+        { label: "Business context", text: "A supplement subscription business expanding paid acquisition internationally." },
+        { label: "My responsibility", text: "Meta, Google Search, Bing and Amazon; US, EU and APAC campaigns." },
+        { label: "What I did", bullets: ["Weekly creative testing", "Copywriting and creative briefs", "Subscription offer and landing-page tests", "Automated reporting"] },
+        { label: "Results", kpis: [["$10k → $1M", "monthly ad spend in 3 years"], ["~$300k at 3.5x", "average monthly spend and ROAS"], ["3x+", "paid social growth in 2020, while CAC fell"]] },
+        { label: "Evidence", todo: ["Add performance screenshot", "Add CMO reference"], text: "Annotated creative examples are shown with each ad." }
+      ],
+      samples: [
+        { src: "ag1-ad1.webp", ar: "243/401", cap: "Video ad still: 75 ingredients", note: "My contribution: copy and creative direction. Angle tested: 75 ingredients in one drink." },
+        { src: "ag1-ad3.webp", ar: "243/401", cap: "Video ad still: better energy", note: "My contribution: copy and creative direction. Angle tested: better energy." },
+        { src: "ag1-ad6.webp", ar: "247/401", cap: "Video ad still: immunity support", note: "My contribution: copy and creative direction. Angle tested: immunity support." },
+        { src: "ag1-ad2.webp", ar: "242/401", cap: "Video ad still: the all-in-one daily drink" },
+        { src: "ag1-ad4.webp", ar: "246/401", cap: "Video ad still: mental clarity and gut health" },
+        { src: "ag1-ad5.webp", ar: "244/401", cap: "Video ad still: ingredient story" }
+      ] },
+    { id: "pillar", tint: "--t-pillar", name: "Pillar Performance", sector: "Sports nutrition", region: "Australia and Europe",
+      eng: "Performance Marketing Lead · Contract · Aug 2023–Mar 2024",
+      ref: { label: "pillarperformance.com", url: "https://pillarperformance.com/" },
+      sections: [
+        { label: "Business context", text: "Australian sports-nutrition brand for endurance athletes, expanding into Europe." },
+        { label: "Results", kpis: [["5x Meta spend in five months", "Maintained 3x+ ROAS using a multi-market account structure"], ["$100k+ Black Friday spend", "Achieved 3x+ ROAS during the brand's biggest month at the time"], ["German-speaking market launch", "Grew monthly ad spend from zero to $10k+ in three months"]] },
+        { label: "My decisions", bullets: ["Market structure: multi-market account structure", "English and German copy written per market", "Creative angles around recovery and sleep"] },
+        { label: "What I personally did", text: "Created the English and German ad copy and managed the Meta campaigns across Europe and Australia." },
+        { label: "Evidence", todo: ["Add performance screenshot", "Add English/German example"] }
+      ],
+      samples: [
+        { src: "pillar-ad1.webp", ar: "9/16", cap: "Representative ad: recovery benefit" },
+        { src: "pillar-ad3.webp", ar: "1/1", cap: "Black Friday offer" },
+        { src: "pillar-page.webp", ar: "1200/748", cap: "Product page" }
+      ] }
   ],
+  leadgenLink: { text: "Lead generation work has its own portfolio.", label: "View lead generation portfolio", url: "../leadgen/" },
   contact: { email: "Kogrus@pm.me", phone: "+66954423426" }
 };
 
@@ -271,14 +232,28 @@ function sample(s) {
   if (s.type === "video") {
     return `<figure style="${st}"><div class="media"><video controls playsinline preload="none" poster="../media/${s.poster}"><source src="../media/${s.src}" type="video/mp4"></video></div><figcaption>${esc(s.cap)}</figcaption></figure>`;
   }
-  return `<figure style="${st}"><button class="zoom" type="button" data-full="../media/${s.src}" data-cap="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><div class="media"><img src="../media/${s.src}" alt="${esc(s.cap)}" loading="lazy"></div></button><figcaption>${esc(s.cap)}</figcaption></figure>`;
+  return `<figure style="${st}"><button class="zoom" type="button" data-full="../media/${s.src}" data-cap="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><div class="media"><img src="../media/${s.src}" alt="${esc(s.cap)}" loading="lazy"></div></button><figcaption>${esc(s.cap)}${s.note ? `<span class="note">${esc(s.note)}</span>` : ""}</figcaption></figure>`;
 }
 
-function sites(c) {
-  const items = c.links.length ? c.links : [{ label: "Website" }];
-  return `<div class="sites">${items.map(l => l.url
-    ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
-    : `<span class="todo">${esc(l.label)}: add link</span>`).join("")}</div>`;
+function link(l, cls) {
+  return l.url
+    ? `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)}</a>`
+    : `<span class="todo">${esc(l.label)}: add link</span>`;
+}
+
+function navHtml(current) {
+  const N = D.nav, c = D.contact;
+  const here = `<a href="./"${current ? ' aria-current="page"' : ""}>Ecommerce</a>`;
+  return `<nav class="nav" aria-label="Portfolio links">${here}${link(N.leadgen)}${link(N.cv)}${link(N.linkedin)}<a href="mailto:${esc(c.email)}">Email</a></nav>`;
+}
+
+function section(x) {
+  let body = "";
+  if (x.text) body += `<p>${esc(x.text)}</p>`;
+  if (x.kpis) body += `<div class="kpis">${x.kpis.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>`;
+  if (x.bullets) body += `<ul>${x.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`;
+  if (x.todo) body += `<div class="row">${x.todo.map(t => `<span class="todo">${esc(t)}</span>`).join("")}</div>`;
+  return `<div class="sec"><p class="lab">${esc(x.label)}</p>${body}</div>`;
 }
 
 let bandIndex = 0;
@@ -289,13 +264,11 @@ function band(c) {
     <div class="txt">
       <p class="tag">${esc(c.sector)} · ${esc(c.region)}</p>
       <h3>${esc(c.name)}</h3>${c.was ? `<p class="was">${esc(c.was)}</p>` : ""}
-      ${c.eng || c.years ? `<p class="eng">${esc([c.eng, c.years].filter(Boolean).join(" · "))}</p>` : ""}
-      ${sites(c)}
-      <p class="ctx">${esc(c.ctx)}</p>
-      ${c.kpis.length ? `<div class="kpis">${c.kpis.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>` : ""}
-      ${c.bullets.length ? `<ul>${c.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+      <p class="eng">${esc(c.eng)}</p>
+      ${c.sections.map(section).join("")}
+      <p class="ref">Reference: <a href="${esc(c.ref.url)}" target="_blank" rel="noopener">${esc(c.ref.label)} ↗</a></p>
     </div>
-    <div class="gal${c.samples.length === 1 ? " one" : ""}">${c.samples.map(sample).join("")}</div>
+    <div class="gal">${c.samples.map(sample).join("")}</div>
   </div></section>`;
 }
 
@@ -310,16 +283,21 @@ function contactItems() {
 
 document.getElementById("app").innerHTML = `
   <div class="wrap"><header class="hero in">
+    ${navHtml(true)}
     <h1>${esc(D.name)}</h1>
     <p class="role">${esc(D.role)}</p>
     <p class="intro">${esc(D.intro)}</p>
     <div class="big">${D.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
   </header></div>
 
+  ${D.cases.map(band).join("")}
+
+  <section class="linkband"><div class="in wrap"><p>${esc(D.leadgenLink.text)}</p><a href="${esc(D.leadgenLink.url)}">${esc(D.leadgenLink.label)} →</a></div></section>
+
   <div class="wrap"><section class="own in">
     <h2 class="kicker">What I own</h2>
     <div class="bento">${D.own.map(o => `
-      <article class="tile${o.lg ? " lg" : ""}" style="--tint:var(${o.tint})">
+      <article class="tile" style="--tint:var(${o.tint})">
         <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[o.icon]}</svg></span>
         <h3>${esc(o.t)}</h3>
         <p>${esc(o.p)}</p>
@@ -328,11 +306,10 @@ document.getElementById("app").innerHTML = `
     </div>
   </section></div>
 
-  ${D.groups.map(g => `<div class="wrap"><div class="divider in"><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p></div></div>${g.clients.map(band).join("")}`).join("")}
-
-  <div class="wrap"><section class="end in">
+  <div class="wrap"><section class="end in" id="contact">
     <h2>Let's talk.</h2>
-    <p>Open to roles and projects in paid media, lead generation and growth.</p>
+    <p>Open to roles in ecommerce growth and paid acquisition.</p>
+    ${navHtml(false)}
     <div class="row">${contactItems().map(f => `<span>${esc(f[0])}: ${f[1]}</span>`).join("")}</div>
   </section></div>`;
 
